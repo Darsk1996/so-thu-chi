@@ -289,7 +289,7 @@ function doGet(e) {
     var vals = sh.getRange(after + 1, 1, Math.min(last - after, 500), HEADERS.length).getValues();
     vals.forEach(function (v, i) {
       var o = { row: after + 1 + i };
-      HEADERS.forEach(function (h, j) { o[h] = v[j] instanceof Date ? Utilities.formatDate(v[j], CONFIG.TZ, "yyyy-MM-dd'T'HH:mm:ss") : v[j]; });
+      HEADERS.forEach(function (h, j) { o[h] = v[j] instanceof Date ? Utilities.formatDate(v[j], CONFIG.TZ, h === 'gio' ? 'HH:mm' : h === 'ngay' ? 'yyyy-MM-dd' : "yyyy-MM-dd'T'HH:mm:ss") : v[j]; });
       rows.push(o);
     });
   }
