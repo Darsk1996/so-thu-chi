@@ -1,5 +1,5 @@
 // Service worker: lưu app để chạy offline. Không bao giờ chứa dữ liệu khách hàng.
-const CACHE = 'sotc-1.0.0-202611281327';
+const CACHE = 'sotc-1.0.0-202611281355';
 const FILES = ['./', './index.html', './xlsx.mini.min.js', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './favicon.png', './huong-dan.html'];
 // Tải thẳng từ máy chủ (bỏ qua bộ nhớ đệm của trình duyệt/CDN) để bản mới không bị lẫn file cũ
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f + '?v=' + CACHE, { cache: 'reload' }))))); });
