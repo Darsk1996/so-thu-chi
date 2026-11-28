@@ -275,6 +275,34 @@ function scanGmail() {
   } finally { lock.releaseLock(); }
 }
 
+// ================= LẤY EMAIL CŨ (chạy tay khi cần) =================
+// Đổi ngày ở dòng dưới rồi bấm Chạy hàm backfill. Email đã có trong Sheet sẽ bỏ qua.
+var BACKFILL_FROM = '2026/10/01';
+function backfill() {
+  var lock = LockService.getScriptLock(); if (!lock.tryLock(20000)) return;
+  var started = Date.now(), added = 0;
+  try {
+    var sh = getSheet_(), have = existingIds_(sh);
+    var q = CONFIG.GMAIL_QUERY.replace(/\s*newer_than:\S+/, '') + ' after:' + BACKFILL_FROM;
+    for (var start = 0; start < 3000; start += 100) {
+      var threads = GmailApp.search(q, start, 100);
+      if (!threads.length) break;
+      threads.forEach(function (th) {
+        th.getMessages().forEach(function (m) {
+          var id = 'gm-' + m.getId();
+          if (have[id]) return;
+          var iso = Utilities.formatDate(m.getDate(), CONFIG.TZ, "yyyy-MM-dd'T'HH:mm:ss");
+          if (iso.slice(0, 10).replace(/-/g, '/') < BACKFILL_FROM) return;
+          appendRow_(sh, id, 'gmail', m.getFrom(), m.getSubject(), iso, m.getBody() || m.getPlainBody());
+          have[id] = 1; added++;
+        });
+      });
+      if (Date.now() - started > 300000) { Logger.log('Hết giờ chạy, bấm Chạy lại để lấy tiếp'); break; }
+    }
+  } finally { lock.releaseLock(); }
+  Logger.log('Đã thêm ' + added + ' email từ ' + BACKFILL_FROM);
+}
+
 // ================= WEB APP: app đồng bộ (GET) & Phím tắt gửi SMS (POST) =================
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 function tokenOk_(t) { var tk = PropertiesService.getScriptProperties().getProperty('TOKEN'); return tk && t && String(t) === tk; }
