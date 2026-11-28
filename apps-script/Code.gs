@@ -8,7 +8,7 @@
  */
 var CONFIG = {
   // Email của ngân hàng nào thì thêm tên miền vào đây
-  GMAIL_QUERY: 'from:(cake.vn OR mbbank.com.vn OR vietcombank.com.vn OR techcombank.com.vn OR tpb.com.vn OR vpbank.com.vn OR timo.vn OR woori OR bidv.com.vn OR vietinbank.vn OR momo.vn OR acb.com.vn OR vib.com.vn) newer_than:3d',
+  GMAIL_QUERY: 'from:(cake.vn OR mbbank.com.vn OR vietcombank.com.vn OR techcombank.com.vn OR tpb.com.vn OR vpbank.com.vn OR timo.vn OR woori OR bidv.com.vn OR vietinbank.vn OR momo.vn OR acb.com.vn OR vib.com.vn) -from:me newer_than:3d',
   TZ: 'Asia/Ho_Chi_Minh',
   CUTOFF: '21:30',          // giao dịch từ giờ này trở đi tính vào ngày hôm sau
   SEND_SUMMARY: true,       // gửi email tổng kết hằng ngày
@@ -251,6 +251,7 @@ function existingIds_(sh) { var n = sh.getLastRow(); var set = {}; if (n < 2) re
 function appendRow_(sh, id, source, sender, subject, receivedIso, text) {
   var p = null;
   try { p = parseMessage(text, { sender: sender, subject: subject, receivedAt: receivedIso }); } catch (e) { p = null; }
+  if (!p || !p.amount) { sh.appendRow([id, 'bo_qua', '', '', receivedIso, '', '', '', '', '', '', '', '', '']); return; } // không phải email giao dịch: chỉ ghi mã để khỏi đọc lại, KHÔNG lưu nội dung
   var plain = /<[a-z][\s\S]*>/i.test(text) ? htmlToText(text) : String(text || '');
   sh.appendRow([id, source, safe_(sender), safe_(subject), receivedIso, p ? p.dir : '', p ? p.amount : '', p ? p.date || '' : '', p ? p.time || '' : '',
     safe_(p ? p.desc : ''), safe_(p ? p.counterparty : ''), p ? p.bank : '', p && p.balance != null ? p.balance : '', safe_(plain.slice(0, CONFIG.MAX_TEXT))]);
@@ -273,6 +274,16 @@ function scanGmail() {
       });
     });
   } finally { lock.releaseLock(); }
+}
+
+// Xoá nội dung các dòng không phải giao dịch (email công việc lỡ khớp bộ lọc), chỉ giữ mã để khỏi đọc lại
+function donDongKhongPhaiGiaoDich() {
+  var sh = getSheet_(), n = sh.getLastRow(); if (n < 2) return;
+  var vals = sh.getRange(2, 1, n - 1, HEADERS.length).getValues(), cleaned = 0;
+  vals.forEach(function (v, i) {
+    if (v[6] === '' || v[6] === null) { sh.getRange(i + 2, 2, 1, HEADERS.length - 1).setValues([['bo_qua', '', '', v[4], '', '', '', '', '', '', '', '', '']]); cleaned++; }
+  });
+  Logger.log('Đã xoá nội dung ' + cleaned + ' dòng không phải giao dịch');
 }
 
 // ================= LẤY EMAIL CŨ (chạy tay khi cần) =================
