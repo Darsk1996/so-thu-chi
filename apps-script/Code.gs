@@ -286,6 +286,19 @@ function donDongKhongPhaiGiaoDich() {
   Logger.log('Đã xoá nội dung ' + cleaned + ' dòng không phải giao dịch');
 }
 
+// Chép Sheet sang file mới (không kèm lịch sử phiên bản) và dùng file mới từ nay. File cũ cần xoá thủ công trong Drive.
+function lamMoiSheet() {
+  var p = PropertiesService.getScriptProperties(), oldSh = getSheet_(), oldSs = oldSh.getParent();
+  var data = oldSh.getDataRange().getValues();
+  var ss = SpreadsheetApp.create('Sổ thu chi – Hộp thư'), sh = ss.getSheets()[0];
+  sh.setName('Hộp thư'); sh.getRange(1, 1, data.length, data[0].length).setNumberFormat('@').setValues(data.map(function (r) { return r.map(function (v) { return v instanceof Date ? Utilities.formatDate(v, CONFIG.TZ, "yyyy-MM-dd'T'HH:mm:ss") : v; }); }));
+  sh.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold'); sh.setFrozenRows(1);
+  var info = ss.insertSheet('Cài đặt');
+  info.getRange(1, 1, 4, 2).setValues([['Mã bí mật (dán vào app)', p.getProperty('TOKEN')], ['Bước tiếp theo', 'Đã triển khai Web app'], ['Giờ chốt sổ', CONFIG.CUTOFF], ['Ghi chú', 'Không chia sẻ mã bí mật & URL cho người khác']]);
+  p.setProperty('SHEET_ID', ss.getId());
+  Logger.log('File cũ (xoá đi): ' + oldSs.getId() + ' | File mới: ' + ss.getUrl() + ' | ' + data.length + ' dòng');
+}
+
 // ================= LẤY EMAIL CŨ (chạy tay khi cần) =================
 // Đổi ngày ở dòng dưới rồi bấm Chạy hàm backfill. Email đã có trong Sheet sẽ bỏ qua.
 var BACKFILL_FROM = '2026/10/01';
