@@ -430,8 +430,8 @@ function sendSummary(bd) {
   if (last >= 2) sh.getRange(2, 1, last - 1, HEADERS.length).getValues().forEach(function (v) {
     var o = {}; HEADERS.forEach(function (h, j) { o[h] = v[j]; });
     if (!o.so_tien) return;
-    var date = o.ngay instanceof Date ? Utilities.formatDate(o.ngay, CONFIG.TZ, 'yyyy-MM-dd') : String(o.ngay);
-    var time = o.gio instanceof Date ? Utilities.formatDate(o.gio, CONFIG.TZ, 'HH:mm') : String(o.gio || '');
+    var date = o.ngay instanceof Date ? Utilities.formatDate(o.ngay, CONFIG.TZ, 'yyyy-MM-dd') : String(o.ngay).slice(0, 10);
+    var time = o.gio instanceof Date ? Utilities.formatDate(o.gio, CONFIG.TZ, 'HH:mm') : (String(o.gio || '').match(/(\d{2}:\d{2})(?::\d{2})?$/) || ['', ''])[1];
     if (bookDate_(date, time) === bd) { o.date = date; o.time = time; list.push(o); }
   });
   var tin = 0, tout = 0;
