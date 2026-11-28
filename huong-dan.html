@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Hướng dẫn – Sổ thu chi</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;max-width:820px;margin:0 auto;padding:24px 18px 60px;line-height:1.6;color:#1a2230}
+h1{color:#0f6e5c;margin-bottom:2px}h2{color:#0f6e5c;border-bottom:2px solid #e3f3ef;padding-bottom:6px;margin-top:34px}h3{margin-top:22px}
+code{background:#eef3f2;border-radius:5px;padding:1px 6px;font-size:.92em}
+.box{background:#fff6e5;border-left:4px solid #e0a020;padding:10px 14px;border-radius:6px;margin:14px 0}.ok{background:#e9f6ee;border-left-color:#1e7a3f}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid #d9dee7;padding:7px 9px;text-align:left;vertical-align:top}th{background:#f3f6f5}
+li{margin:4px 0}
+@media (prefers-color-scheme:dark){body{background:#0d1117;color:#e6e9ef}h1,h2{color:#6fd3bd}h2{border-color:#1d3a34}code{background:#1c2230}.box{background:#33270f}.ok{background:#15301f}td,th{border-color:#2a3343}th{background:#1c2230}a{color:#6fd3bd}}
+</style></head><body>
+<h1>📒 Sổ thu chi</h1><p>App quản lý tài chính cá nhân – riêng biệt với app CRM. Phiên bản 1.0</p>
+<p><b>Mục lục:</b> <a href="#cai">1. Cài app</a> · <a href="#dung">2. Sử dụng</a> · <a href="#gmail">3. Nối Gmail</a> · <a href="#sms">4. Nối SMS</a> · <a href="#tb">5. Thông báo 21:30</a> · <a href="#app-nh">6. Thông báo app ngân hàng</a> · <a href="#sl">7. Sao lưu, đồng bộ iPhone ⇄ Mac</a> · <a href="#cn">8. Cập nhật</a> · <a href="#bm">9. Bảo mật</a></p>
+
+<h2 id="cai">1. Cài app (giống app CRM, nhưng là một trang riêng)</h2>
+<ol><li>Giải nén file zip, được thư mục <code>SoThuChi_App</code>.</li>
+<li>Trên Macbook mở <code>app.netlify.com/drop</code>, đăng nhập tài khoản Netlify đã tạo cho app CRM, kéo thả thư mục <code>SoThuChi_App</code>. Bạn sẽ nhận một địa chỉ <b>mới, khác</b> địa chỉ của CRM (có thể đổi tên thành ví dụ <code>sothuchi-cuatoi.netlify.app</code>).</li>
+<li><b>iPhone:</b> mở địa chỉ đó bằng Safari → Chia sẻ → <b>Thêm vào MH chính</b>. <b>Mac:</b> Safari → Tệp → <b>Thêm vào Dock</b>.</li>
+<li>Mở app, tạo PIN 6 số, nhập <b>họ tên của bạn</b> (không dấu như trên tài khoản ngân hàng) để app nhận ra chuyển khoản cho chính mình.</li>
+<li>Vào <b>Tài sản → Thêm</b>: tạo từng tài khoản với số dư hiện tại – Tiền mặt, Cake, MB Bank, ví điện tử, sổ tiết kiệm, khoản vay (số còn nợ), thẻ tín dụng, nhà/xe (giá trị ước tính). Ô <b>Nhận diện tự động</b>: gõ <code>cake</code> cho tài khoản Cake, <code>mb</code> cho MB Bank.</li></ol>
+
+<h2 id="dung">2. Sử dụng</h2>
+<table><tr><th>Màn hình</th><th>Dùng để</th></tr>
+<tr><td>➕ (nút giữa)</td><td>Ghi thu/chi/chuyển khoản. Gõ số rồi bấm <b>×1.000</b> hoặc <b>×1 triệu</b>; cũng gõ được <code>50k</code>, <code>1.5tr</code>, <code>2tr3</code>. Mục "Dán tin nhắn" tự điền từ SMS/email/thông báo.</td></tr>
+<tr><td>Tổng quan</td><td>Tài sản ròng, tiền mặt & TK, nợ; chi hôm nay & tháng này; <b>đã chi tháng này theo từng mục</b> (Ăn uống, Xăng xe… mỗi mục 1 dòng tổng, chạm để xem chi tiết); vay & cho vay; ngân sách; giao dịch chờ xác nhận.</td></tr>
+<tr><td>Sổ thu chi</td><td>Sổ theo <b>ngày sổ</b>, cộng thu/chi từng ngày, trên máy tính có cột <b>Tồn cuối ngày</b>. Lọc theo tài khoản, danh mục, tìm nội dung. Chạm 1 dòng để sửa, xoá, nhân bản. Xuất Excel.</td></tr>
+<tr><td>Tài sản</td><td>Số dư từng tài khoản/tài sản/khoản nợ, biểu đồ tài sản ròng 12 tháng, <b>Điều chỉnh số dư</b> khi lệch với thực tế, <b>Trả nợ</b>.</td></tr>
+<tr><td>Báo cáo</td><td>Theo tháng/năm/tuỳ chọn: tổng thu, chi, dòng tiền ròng, tỷ lệ tiết kiệm, biểu đồ thu–chi, chi theo danh mục (so với ngân sách), dòng tiền theo tài khoản, 10 khoản chi lớn nhất. Xuất Excel / In.</td></tr>
+<tr><td>Vay – nợ</td><td>Nút ➕ → chọn ngay <b>Cho vay</b>, <b>Thu nợ</b>, <b>Đi vay</b> hoặc <b>Trả nợ</b> (cùng hàng với Chi · Thu · Chuyển khoản). Gõ tên người (lần sau chọn lại tên cũ), có thể đặt <b>hạn trả</b>. App theo dõi từng người: ai đang nợ mình bao nhiêu, mình nợ ai bao nhiêu, báo khi sắp/quá hạn (trên Tổng quan và bảng tổng kết 21:30). Vay – nợ không tính vào thu/chi, chỉ làm thay đổi số dư tài khoản và tài sản ròng.</td></tr>
+<tr><td>Chốt sổ 🌙</td><td>Sau 21:30 app tự mở màn hình này (nếu trong ngày có giao dịch). Mỗi giao dịch tự về từ Gmail/SMS có sẵn ô chọn mục – app đã gợi ý theo nội dung, bạn chỉ sửa chỗ chưa đúng rồi bấm <b>Xác nhận</b>; lần sau app nhớ lựa chọn. Có thể chọn "🔁 Sang &lt;tài khoản&gt;" cho tiền chuyển giữa các tài khoản của mình, hoặc "🗑 Bỏ" nếu không muốn ghi. Bên dưới là tổng chi trong ngày theo mục, lũy kế tháng, cảnh báo ngân sách và khoản nợ sắp đến hạn. Xem ngày khác bằng nút ‹ ›.</td></tr>
+<tr><td>Danh mục</td><td>3 thẻ: <b>Khoản chi</b>, <b>Khoản thu</b>, <b>Tài sản & nợ</b>. Mục chi/thu: thêm, đổi tên, đổi biểu tượng, xoá (chuyển giao dịch sang mục khác), sắp xếp, đặt <b>ngân sách tháng</b>, từ khoá tự nhận. Tài sản & nợ: thêm/đổi tên/xoá/sắp xếp <b>nhóm</b> (vd. Vàng, Sổ tiết kiệm, Vay người thân), chọn tính chất của nhóm (tiền dùng hằng ngày, tài sản tích luỹ, cho vay, thẻ tín dụng, khoản vay); thêm, đổi tên, ẩn từng tài khoản hay từng người trong nhóm.</td></tr></table>
+<div class="box ok"><b>Quy tắc chốt sổ:</b> ngày sổ D tính từ <b>21:30 ngày D−1 đến trước 21:30 ngày D</b>. Giao dịch lúc 21:30 trở đi được tính vào ngày hôm sau (đổi giờ chốt trong Cài đặt → Chung). Khi ghi giao dịch sau giờ chốt, app báo "→ tính vào ngày sổ …".</div>
+<p><b>Chuyển khoản giữa tài khoản của mình</b> (vd. MB → Cake) không tính là thu hay chi. Nếu cả 2 ngân hàng đều báo, app tự ghép thành 1 chuyển khoản.</p>
+
+<h2 id="gmail">3. Nối Gmail (tự ghi giao dịch từ email CAKE, MB…) – làm 1 lần trên Macbook, khoảng 10 phút</h2>
+<ol><li>Mở <code>script.google.com</code> (đăng nhập đúng Gmail nhận email ngân hàng) → <b>Dự án mới</b>.</li>
+<li>Xoá nội dung có sẵn, mở file <code>Apps_Script/Code.gs</code> trong gói, copy toàn bộ và dán vào → bấm 💾 Lưu. Đặt tên dự án: <i>Sổ thu chi</i>.</li>
+<li>Chọn hàm <code>setup</code> ở thanh trên → <b>Chạy</b>. Google hỏi quyền → chọn tài khoản → nếu hiện "Google chưa xác minh ứng dụng này" bấm <b>Nâng cao → Đi tới Sổ thu chi (không an toàn)</b> → <b>Cho phép</b>. (Đây là script của chính bạn nên Google cảnh báo như vậy.)</li>
+<li>Xem <b>Nhật ký thực thi</b>: có dòng <i>Mã bí mật: …</i>. Một Google Sheet tên "Sổ thu chi – Hộp thư" được tạo trong Drive, tab <i>Cài đặt</i> cũng ghi mã này.</li>
+<li><b>Triển khai → Tùy chọn triển khai mới</b> → bánh răng → <b>Ứng dụng web</b>. Thực thi với tư cách: <b>Tôi</b>; Ai có quyền truy cập: <b>Bất kỳ ai</b> → Triển khai → copy <b>URL ứng dụng web</b> (kết thúc bằng <code>/exec</code>).</li>
+<li>Trong app: <b>Cài đặt → Gmail & SMS</b>: dán URL và Mã bí mật → <b>Kiểm tra kết nối</b> → <b>Lưu</b>. App lấy giao dịch về ngay.</li></ol>
+<p>Từ đó, script tự đọc Gmail mỗi 10 phút; app tự đồng bộ mỗi lần mở (khi có mạng) hoặc khi bấm <b>Đồng bộ</b>. Giao dịch nhận về đã có tài khoản và danh mục thì vào sổ luôn; còn thiếu thì nằm ở <b>Chờ xác nhận</b>. Khi bạn sửa danh mục, app ghi nhớ cho các nội dung tương tự.</p>
+<div class="box">Hiện Gmail của bạn có email từ <b>CAKE</b> (cả tiền vào và ra) và <b>MB Bank</b> (chỉ khi chuyển tiền đi). Muốn tự động đầy đủ hơn, bật "nhận thông báo giao dịch qua email" trong app ngân hàng (nếu ngân hàng hỗ trợ). Ngân hàng khác: thêm tên miền email vào dòng <code>GMAIL_QUERY</code> đầu file Code.gs.</div>
+
+<h2 id="sms">4. Nối SMS biến động số dư (Phím tắt iPhone)</h2>
+<p>iPhone không cho app nào đọc SMS, nhưng ứng dụng <b>Phím tắt</b> có thể tự chuyển tin nhắn của ngân hàng tới Apps Script ở bước 3:</p>
+<ol><li>Mở <b>Phím tắt</b> → tab <b>Tự động hoá</b> → <b>+</b> → <b>Tin nhắn</b>.</li>
+<li><b>Người gửi</b>: chọn tên ngân hàng (vd. MBBANK) – hoặc <b>Tin nhắn chứa</b>: <code>SD</code> / <code>So du</code>. Chọn <b>Chạy ngay lập tức</b> → Tiếp → <b>Mục tự động hoá trống mới</b>.</li>
+<li>Thêm tác vụ <b>Nhận nội dung của URL</b>: URL = URL ứng dụng web ở bước 3. Bấm ▸ mở rộng: Phương thức <b>POST</b>; Phần thân yêu cầu <b>JSON</b>; thêm 3 trường kiểu Văn bản:
+<ul><li><code>token</code> = mã bí mật</li><li><code>text</code> = biến <b>Nội dung</b> của <i>Tin nhắn</i> (chạm vào ô, chọn biến "Đầu vào phím tắt" → Nội dung)</li><li><code>sender</code> = biến <b>Người gửi</b></li></ul></li>
+<li>Xong. Mỗi SMS ngân hàng sẽ tự vào Sheet; mở app là thấy.</li></ol>
+
+<h2 id="tb">5. Thông báo 21:30 hằng ngày</h2>
+<ul><li><b>Lịch iPhone/Mac</b>: Cài đặt → Thông báo → <b>Thêm vào Lịch</b> → mở file → Thêm tất cả. Máy sẽ báo "Chốt sổ thu chi" lúc 21:30 mỗi ngày, không cần mạng.</li>
+<li><b>Email tổng kết</b>: script ở bước 3 tự gửi lúc 21:30–21:50 một email "Sổ thu chi dd/mm: Chi … · Thu …" liệt kê giao dịch Gmail/SMS trong ngày sổ. Bật thông báo của app Gmail để nhận trên iPhone. Muốn tắt: sửa <code>SEND_SUMMARY: false</code> trong Code.gs. Chạy hàm <code>testSummary</code> để thử ngay.</li>
+<li><b>Trong app</b>: mở app sau 21:30 (hoặc đang mở app đúng lúc 21:30) – app đồng bộ Gmail/SMS rồi tự chuyển sang màn hình <b>Chốt sổ</b> để bạn chọn mục cho từng giao dịch. Nếu tối qua chưa chốt, sáng hôm sau app mở bù. Muốn không phải duyệt các khoản app đã đoán đúng mục: Cài đặt → Thông báo → <b>Tự xác nhận</b>.</li>
+<li><i>Lưu ý:</i> iPhone không cho app web tự bật thông báo đẩy khi không có máy chủ, nên lời nhắc đúng 21:30 đến từ ứng dụng Lịch và email; bấm mở app là vào thẳng màn Chốt sổ.</li></ul>
+
+<h2 id="app-nh">6. Thông báo trong app ngân hàng</h2>
+<p>iOS không cho app khác đọc thông báo đẩy của app ngân hàng. Cách nhanh nhất: nhấn giữ thông báo → sao chép nội dung → mở Sổ thu chi → ➕ → <b>Dán tin nhắn</b> → <b>Đọc nội dung</b>. Có thể dán nhiều tin một lúc ở Cài đặt → Gmail & SMS → <b>Dán</b>.</p>
+
+<h2 id="sl">7. Sao lưu, đồng bộ iPhone ⇄ Mac</h2>
+<p>Mỗi máy có sổ riêng, được mã hoá. Gmail/SMS đồng bộ được trên cả hai máy (cùng URL + mã). Còn các khoản nhập tay thì chuyển qua sao lưu: <b>Cài đặt → Dữ liệu → Sao lưu</b> (đặt mật khẩu sao lưu) → AirDrop file <code>.stcbak</code> sang máy kia → <b>Phục hồi</b>. Nên chọn 1 máy chính để ghi sổ và sao lưu mỗi tuần. Xoá app khỏi màn hình chính iPhone sẽ xoá sổ – hãy sao lưu trước.</p>
+
+<h2 id="cn">8. Cập nhật phiên bản</h2>
+<p>Netlify → site Sổ thu chi → Deploys → kéo thả thư mục <code>SoThuChi_App</code> mới. Mở app khi có mạng → Cài đặt → Dữ liệu → <b>Cập nhật</b>. Nếu có Code.gs mới: dán đè vào dự án Apps Script → Lưu → Triển khai → <b>Quản lý triển khai</b> → sửa → Phiên bản mới (giữ nguyên URL).</p>
+
+<h2 id="bm">9. Bảo mật & quyền riêng tư</h2>
+<ul><li>Sổ trên máy được mã hoá AES-256-GCM, mở bằng PIN; tự khoá sau vài phút; nhập sai nhiều lần bị khoá tạm.</li>
+<li>App chỉ kết nối tới Apps Script <b>của chính bạn</b> khi đồng bộ; không có máy chủ của bên nào khác, không gửi dữ liệu cho AI.</li>
+<li>Google Sheet "Sổ thu chi – Hộp thư" chứa nội dung email/SMS ngân hàng – nằm trong Drive của bạn, đừng chia sẻ. Giữ kín URL & mã bí mật; nếu lộ, xoá dòng TOKEN trong Cài đặt dự án → Thuộc tính tập lệnh, chạy lại <code>setup</code> để có mã mới.</li>
+<li>File Excel xuất ra không mã hoá.</li></ul>
+</body></html>
