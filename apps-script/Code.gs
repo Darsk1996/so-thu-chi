@@ -327,6 +327,43 @@ function backfill() {
   Logger.log('Đã thêm ' + added + ' email từ ' + BACKFILL_FROM);
 }
 
+// ================= GIÁ VÀNG (SJC + Bảo Tín Minh Châu) =================
+// App gọi ?action=gold. Giá trả về theo đ/lượng. Lưu tạm 10 phút để không gọi web quá nhiều.
+function goldPrices_() {
+  var cache = CacheService.getScriptCache(), c = cache.get('gold2');
+  if (c) return JSON.parse(c);
+  var rows = [], errors = [];
+  try { rows = rows.concat(sjcPrices_()); } catch (e) { errors.push('SJC: ' + e); }
+  try { rows = rows.concat(btmcPrices_()); } catch (e) { errors.push('BTMC: ' + e); }
+  var out = { ok: rows.length > 0, at: Date.now(), rows: rows, errors: errors };
+  if (rows.length) cache.put('gold2', JSON.stringify(out), 600);
+  return out;
+}
+function goldNum_(v) {
+  v = Number(String(v == null ? '' : v).replace(/[^0-9.]/g, '')) || 0;
+  if (!v) return 0;
+  if (v < 1000) v *= 1e6;          // "150,1" triệu/lượng
+  else if (v < 1e6) v *= 1000;     // nghìn đồng/lượng
+  if (v < 60000000) v *= 10;       // giá theo chỉ -> lượng
+  return Math.round(v);
+}
+function sjcPrices_() {
+  var d = Utilities.formatDate(new Date(), CONFIG.TZ, 'dd/MM/yyyy');
+  var r = UrlFetchApp.fetch('https://sjc.com.vn/GoldPrice/Services/PriceService.ashx', { method: 'post', payload: { method: 'GetSJCGoldPriceByDate', toDate: d }, muteHttpExceptions: true, followRedirects: true });
+  var j = JSON.parse(r.getContentText());
+  return (j.data || []).map(function (x) { return { src: 'SJC', name: String(x.TypeName || '') + (x.BranchName ? ' · ' + x.BranchName : ''), buy: goldNum_(x.BuyValue), sell: goldNum_(x.SellValue) }; })
+    .filter(function (x) { return x.buy > 0; });
+}
+function btmcPrices_() {
+  var r = UrlFetchApp.fetch('http://api.btmc.vn/api/BTMCAPI/getpricebtmc?key=3kd8ub1llcg9t45hnoh8hmn7t5kc2v', { muteHttpExceptions: true });
+  var j = JSON.parse(r.getContentText()), list = (j.DataList && j.DataList.Data) || [];
+  return list.map(function (x) {
+    var n = x['@row'];
+    return { src: 'BTMC', name: String(x['@n_' + n] || '') + (x['@h_' + n] ? ' ' + x['@h_' + n] : ''), buy: goldNum_(x['@pb_' + n]), sell: goldNum_(x['@ps_' + n]) };
+  }).filter(function (x) { return x.buy > 0 && x.name; });
+}
+function testGold() { Logger.log(JSON.stringify(goldPrices_()).slice(0, 2000)); }
+
 // ================= WEB APP: app đồng bộ (GET) & Phím tắt gửi SMS (POST) =================
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 function tokenOk_(t) { var tk = PropertiesService.getScriptProperties().getProperty('TOKEN'); return tk && t && String(t) === tk; }
@@ -334,7 +371,8 @@ function tokenOk_(t) { var tk = PropertiesService.getScriptProperties().getPrope
 function doGet(e) {
   var q = (e && e.parameter) || {};
   if (!tokenOk_(q.token)) return json_({ ok: false, error: 'Sai mã bí mật' });
-  if (q.action === 'ping') return json_({ ok: true, version: 1 });
+  if (q.action === 'ping') return json_({ ok: true, version: 2 });
+  if (q.action === 'gold') return json_(goldPrices_());
   var sh = getSheet_(), last = sh.getLastRow(), after = Math.max(1, Number(q.after || 1));
   var rows = [];
   if (last > after) {
